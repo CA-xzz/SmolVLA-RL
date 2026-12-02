@@ -1,0 +1,11 @@
+include LICENSE NOTICE README.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md
+include requirements-runtime.txt upstream.lock.json
+recursive-include configs *.yaml
+recursive-include scripts *.py *.sh
+global-exclude __pycache__ *.py[cod]
+prune models
+prune vendor
+prune runs
+prune reports
+prune datasets
+prune .cache

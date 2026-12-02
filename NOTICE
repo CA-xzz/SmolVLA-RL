@@ -1,0 +1,14 @@
+SmolVLA-RL
+Copyright 2026 SmolVLA-RL contributors
+
+This project contains adaptations of components from RLinf:
+Copyright 2025-2026 The RLinf Authors.
+Licensed under the Apache License, Version 2.0.
+
+The flow-SDE transition in policy.py and the critic architecture in
+value_head.py follow RLinf commit
+8e7e8601f267333d6abd0e2654f32b0281ec51b8. PPO loss, advantage normalization,
+and intermediate camera rendering behavior also reference that version.
+These components are integrated into the SmolVLA adapter and local trainers.
+
+See THIRD_PARTY_NOTICES.md for upstream sources and dependency licenses.

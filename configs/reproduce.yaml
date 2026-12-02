@@ -1,0 +1,23 @@
+# Fixed protocol for PPO + success-probability value planning.
+ppo_config: ppo.yaml
+tasks: [6, 0, 4]
+gpus: [0, 1, 2, 3]
+selection_iterations: [18, 19, 20]
+validation_trials: 50
+evaluation_trials: 50
+evaluation_seed: 1234
+checkpoint_validation_seed: 800000
+collection_model_seed: 1234
+collection_seed: 2100000
+parents_per_task: 1024
+value_validation_init_ids: [34, 40, 41, 44, 45]
+collection_shards: 16
+evaluation_shards: 12
+candidates: 4
+value_members: 3
+value_hidden: 256
+value_seed: 42
+pretrain_epochs: 60
+ranking_epochs: 40
+pretrain_patience: 8
+ranking_patience: 10

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smolvla-rl"
+version = "0.2.0"
+description = "SmolVLA PPO and success-probability-guided action selection"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "SmolVLA-RL contributors"}]
+requires-python = ">=3.11"
+dependencies = ["torch>=2.7", "numpy<2", "PyYAML>=6", "safetensors>=0.4", "wandb>=0.21"]
+keywords = ["smolvla", "reinforcement-learning", "robotics", "ppo", "libero"]
+
+[project.urls]
+Repository = "https://github.com/CA-xzz/SmolVLA-RL"
+Issues = "https://github.com/CA-xzz/SmolVLA-RL/issues"
+
+[project.scripts]
+smolvla-reproduce = "smolvla_rl.reproduce:main"
+smolvla-train = "smolvla_rl.train:main"
+smolvla-eval = "smolvla_rl.evaluate:main"
+smolvla-outcome = "smolvla_rl.outcome:main"
+smolvla-compare = "smolvla_rl.compare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

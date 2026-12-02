@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.py text
+*.sh text
+*.md text
+*.yaml text
+*.json text
