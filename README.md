@@ -1,8 +1,10 @@
 # SmolVLA-RL
 
-[项目展示](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/) · [执行视频](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/#single-videos) · [复现指南](docs/reproduction.md)
+在 LIBERO-10 上对 SmolVLA 进行在线 PPO 后训练，并训练成功概率价值网络，用于 K=4 候选动作选择。
 
-基于 SmolVLA 和 LIBERO-10 的在线 PPO 后训练与成功概率价值规划。项目从公开 SFT 模型开始，分别训练单任务策略，再通过价值网络选择候选动作。默认使用四张 GPU。
+仓库提供单任务 PPO 训练、候选续跑采集、价值网络训练、统一评测和策略导出代码。
+
+[项目展示页](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/)
 
 ## 方法
 
@@ -13,7 +15,7 @@
 
 ## 结果
 
-以下数据来自[项目展示页的单任务实验](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/#single-task)。三个任务分别训练独立 PPO 策略，每种方法在每个任务上评测 50 回合。
+三个任务分别训练独立 PPO 策略，每种方法在每个任务上评测 50 回合。
 
 | 任务 | SFT | PPO | PPO＋价值规划（K=4） |
 | --- | --- | --- | --- |
@@ -22,9 +24,9 @@
 | 任务 4：两只杯子分别放到盘子上 | 48%（24/50） | 60%（30/50） | 64%（32/50） |
 | 合计 | 40.7%（61/150） | 50.7%（76/150） | 55.3%（83/150） |
 
-展示页中，加入价值规划后比 PPO 多完成 7 个回合；任务 0 和任务 4 相对 SFT 均提高 16 个百分点。训练曲线和同场景执行视频见[项目展示页](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/)。
+加入价值规划后比 PPO 多完成 7 个回合；任务 0 和任务 4 相对 SFT 均提高 16 个百分点。
 
-展示页的规划说明包含候选替换条件；本仓库公开成功概率最高分选择版本。表中数值对应展示页记录，运行本仓库所得结果由统一评测流程生成。十任务联合训练数据见[联合训练结果](https://ca-xzz.github.io/embodied-ai-research/smolvla-rl/#joint-training)。
+表中规划结果对应带候选替换条件的实验；当前代码按平均成功概率选择候选动作。
 
 ## 安装
 
@@ -42,7 +44,7 @@ HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 python scripts/download_models.py
 
 依赖版本见 [requirements-runtime.txt](requirements-runtime.txt)，模型与资源版本固定在 [upstream.lock.json](upstream.lock.json)。基础模型使用 [lerobot/smolvla_libero](https://huggingface.co/lerobot/smolvla_libero)。仓库不包含权重、轨迹或原始实验文件。
 
-## 运行
+## 训练与评测
 
 每个新终端先执行 `source scripts/env.sh`。默认独立训练任务 6、0、4，每个任务训练 20 轮 PPO，共 5,120 条轨迹；随后完成 checkpoint 选择、候选续跑、价值网络训练和三种方法的统一评测。
 
@@ -56,7 +58,7 @@ python -m smolvla_rl.reproduce --output runs/reproduce
 
 PPO 参数见 [configs/ppo.yaml](configs/ppo.yaml)，任务、GPU 编号及采样预算见 [configs/reproduce.yaml](configs/reproduce.yaml)。分阶段运行、恢复规则、数据划分、随机种子和模型导出见[复现指南](docs/reproduction.md)。生成的模型、轨迹和评测结果保存在本地 `runs/` 目录。
 
-## 目录
+## 项目结构
 
 ```text
 src/smolvla_rl/     PPO、环境、候选续跑、价值网络、评测与复现入口
